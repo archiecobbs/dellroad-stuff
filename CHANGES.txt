@@ -1,6 +1,6 @@
 Version Next
 
-    - Update vaadin25 to release 25.2.6.
+    - Update vaadin25 to release 25.2.13.
 
 Version 3.2.1 Released June 24, 2026
 
