@@ -310,7 +310,7 @@ public class ProcessRunner {
         protected final T stream;
 
         IOThread(String name, T stream) {
-            super(name + " for " + ProcessRunner.this.process);
+            super(name + " for " + ProcessRunner.this.process.toString().replaceAll(", exitValue=\"not exited\"\\]$", "]"));
             this.stream = stream;
         }
 
