@@ -30,7 +30,7 @@ import org.testng.annotations.Test;
 public class FieldBuilderTest extends TestSupport {
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings({ "deprecation", "removal" })
     public void test1() throws Exception {
 
         final FieldBuilder<Foo> fieldBuilder = new FieldBuilder<>(Foo.class);
@@ -104,6 +104,7 @@ public class FieldBuilderTest extends TestSupport {
 
 // Classes
 
+    @SuppressWarnings({ "deprecation", "removal" })
     public abstract class Foo {
 
         @FieldBuilder.TextArea(
