@@ -72,9 +72,10 @@ public class Averager implements Cloneable {
      *
      * @param that other instance
      * @return combined average
+     * @throws IllegalArgumentException if {@code that} is null
      */
     public Averager add(Averager that) {
-        Preconditions.checkNotNull(that, "null that");
+        Preconditions.checkArgument(that != null, "null that");
         if (this.count == 0)
             return that.clone();
         if (that.count == 0)
@@ -90,9 +91,10 @@ public class Averager implements Cloneable {
      * Subtract the given instance from this instance.
      *
      * @return average with {@code that} data points removed
+     * @throws IllegalArgumentException if {@code that} is null
      */
     public Averager subtract(Averager that) {
-        Preconditions.checkNotNull(that, "null that");
+        Preconditions.checkArgument(that != null, "null that");
         Preconditions.checkArgument(this.count >= that.count, "subtracting too many data points");
         if (that.count == 0)
             return this.clone();
