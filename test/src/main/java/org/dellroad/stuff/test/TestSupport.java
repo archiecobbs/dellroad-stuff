@@ -117,7 +117,7 @@ public abstract class TestSupport {
      * @return contents of resource
      */
     protected String readResource(URL url) {
-        try (InputStreamReader reader = new InputStreamReader(url.openStream(), "UTF-8")) {
+        try (InputStreamReader reader = new InputStreamReader(url.openStream(), StandardCharsets.UTF_8)) {
             final StringWriter writer = new StringWriter();
             char[] buf = new char[1024];
             for (int r; (r = reader.read(buf)) != -1; )
