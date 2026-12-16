@@ -218,10 +218,11 @@ public class FieldBuilderGeneratorMojo extends AbstractMojo {
               OutputStreamWriter output = new OutputStreamWriter(new FileOutputStream(tempFile), StandardCharsets.UTF_8)) {
 
                 // Configure generator
+                final MojoLogger logger = new MojoLogger(this.getLog());
                 final FieldBuilderGenerator generator = new FieldBuilderGenerator(requiredTypeClass);
                 generator.getPackageRoots().addAll(this.packageRoots);
                 generator.setSeparatorLine(this.separatorLine);
-                generator.setLogger(this.buildLogger());
+                generator.setLogger(logger);
                 generator.setIncludeStyleProperties(this.includeStyleProperties);
                 generator.setAnnotationDefaultsMethodName(this.annotationDefaultsMethodName);
                 generator.setImplementationPropertyName(this.implementationPropertyName);
@@ -239,6 +240,13 @@ public class FieldBuilderGeneratorMojo extends AbstractMojo {
 
                 // Execute generator
                 generator.generate(input, output);
+
+                // Fail if there were any errors
+                if (logger.getNumErrors() > 0) {
+                    throw new MojoExecutionException(String.format(
+                      "FieldBuilder generation resulted in %d error(s)", logger.getNumErrors()));
+                }
+
             } catch (IOException | RuntimeException e) {
                 throw new MojoExecutionException("FieldBuilder generation failed", e);
             }
@@ -424,5 +432,51 @@ public class FieldBuilderGeneratorMojo extends AbstractMojo {
               .collect(Collectors.joining(","));
             return "Customization[" + properties + "]";
         }
+    }
+
+// MojoLogger
+
+    private static class MojoLogger implements FieldBuilderGenerator.Logger {
+
+        private final Log log;
+        private int numErrors;
+
+        MojoLogger(Log log) {
+            this.log = log;
+        }
+
+        public int getNumErrors() {
+            return this.numErrors;
+        }
+
+        @Override
+        public void log(int level, String format, Object... params) {
+            final BiConsumer<Log, String> dest;
+            switch (level) {
+            case INFO:
+                if (!this.log.isInfoEnabled())
+                    return;
+                dest = Log::info;
+                break;
+            case WARN:
+                if (!this.log.isWarnEnabled())
+                    return;
+                dest = Log::warn;
+                break;
+            case ERROR:
+                if (!this.log.isErrorEnabled())
+                    return;
+                dest = Log::error;
+                this.numErrors++;
+                break;
+            case DEBUG:
+            default:
+                if (!this.log.isDebugEnabled())
+                    return;
+                dest = Log::debug;
+                break;
+            }
+            dest.accept(this.log, String.format(format, params));
+        };
     }
 }
