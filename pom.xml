@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.dellroad</groupId>
         <artifactId>dellroad-dependencies</artifactId>
-        <version>4.0.6.0</version>
+        <version>4.1.2.1</version>
     </parent>
     <groupId>org.dellroad</groupId>
     <artifactId>dellroad-stuff</artifactId>
@@ -209,9 +209,11 @@
                     <links combine.children="append">
                         <link>https://docs.spring.io/spring/docs/${spring-framework.version}/javadoc-api/</link>
                         <link>https://guava.dev/releases/${guava.version}/api/docs/</link>
-                        <link>https://jibx.sourceforge.io/api</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-bind/latest/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-extras/latest/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-run/latest/</link>
                         <link>https://www.slf4j.org/apidocs/</link>
-                        <link>https://maven.apache.org/ref/${plugin-api.version}/apidocs/</link>
+                        <link>https://maven.apache.org/ref/${maven-plugin-api.version}/apidocs/</link>
                     </links>
                 </configuration>
                 <executions>
