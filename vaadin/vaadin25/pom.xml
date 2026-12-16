@@ -24,7 +24,7 @@
     <properties>
         <java.version>21</java.version>
         <auto.module.name>org.dellroad.stuff.vaadin25</auto.module.name>
-        <vaadin.version>25.2.13</vaadin.version><!-- keep synchronized with ../../pom.xml -->
+        <vaadin.version>25.4.0</vaadin.version><!-- keep synchronized with ../../pom.xml -->
 
         <!-- Specify newer versions of stuff -->
         <guava.version>33.5.0-jre</guava.version>
@@ -157,7 +157,7 @@
 
                                 <!-- Configure the default values for some properties that aren't properly handled automatically -->
                                 <propertyCustomization>
-                                    <methodPattern>.*\.set(ErrorMessage|Label|Pattern|Placeholder|Title|Tooltip(Text|Markdown)|(Date|Time)?AriaLabel|AriaLabelledBy)\(java\.lang\.String\)</methodPattern>
+                                    <methodPattern>.*\.set(ErrorMessage|Label|Pattern|Placeholder|Title|Tooltip(Text|Markdown)|(Date|Time)?AriaLabel|AriaLabelledBy|AriaDescribedBy)\(java\.lang\.String\)</methodPattern>
                                     <defaultValue>""</defaultValue>
                                 </propertyCustomization>
                                 <propertyCustomization>
@@ -187,6 +187,22 @@
                                 <propertyCustomization>
                                     <method>public default void com.vaadin.flow.component.textfield.HasAutocomplete.setAutocomplete(com.vaadin.flow.component.textfield.Autocomplete)</method>
                                     <defaultValue>com.vaadin.flow.component.textfield.Autocomplete.ON</defaultValue>
+                                </propertyCustomization>
+                                <propertyCustomization>
+                                    <method>public void com.vaadin.flow.component.html.Input.setAutocomplete(java.lang.String)</method>
+                                    <defaultValue>""</defaultValue>
+                                </propertyCustomization>
+                                <propertyCustomization>
+                                    <method>public void com.vaadin.flow.component.html.Input.setInputMode(com.vaadin.flow.component.InputMode)</method>
+                                    <defaultValue>com.vaadin.flow.component.InputMode.TEXT</defaultValue>
+                                </propertyCustomization>
+                                <propertyCustomization>
+                                    <method>public void com.vaadin.flow.component.textfield.TextField.setInputMode(com.vaadin.flow.component.InputMode)</method>
+                                    <defaultValue>com.vaadin.flow.component.InputMode.TEXT</defaultValue>
+                                </propertyCustomization>
+                                <propertyCustomization>
+                                    <method>public void com.vaadin.flow.component.html.Input.setName(java.lang.String)</method>
+                                    <defaultValue>""</defaultValue>
                                 </propertyCustomization>
                                 <propertyCustomization>
                                     <method>public default void com.vaadin.flow.data.value.HasValueChangeMode.setValueChangeTimeout(int)</method>
@@ -272,6 +288,12 @@
                                 </excludeMethod>
                                 <excludeMethod>
                                     <method>public default void com.vaadin.flow.component.HasAriaLabel.setAriaLabelledBy(com.vaadin.flow.component.Component)</method>
+                                </excludeMethod>
+                                <excludeMethod>
+                                    <method>public default void com.vaadin.flow.component.HasAriaDescription.setAriaDescribedBy(com.vaadin.flow.component.Component)</method>
+                                </excludeMethod>
+                                <excludeMethod>
+                                    <method>public default void com.vaadin.flow.component.shared.HasTextSelection.setCursorPosition(int)</method>
                                 </excludeMethod>
                                 <excludeMethod>
                                     <methodPattern>.*\.setInvalid\(boolean\)</methodPattern>

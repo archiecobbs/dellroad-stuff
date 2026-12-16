@@ -293,6 +293,7 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
 
     @Checkbox
     @CheckboxGroup
+    @Switch
     @ComboBox
     @MultiSelectComboBox
     @CustomField(implementation = com.vaadin.flow.component.customfield.CustomField.class)
@@ -320,6 +321,7 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         return java.util.Arrays.asList(
             Checkbox.class,
             CheckboxGroup.class,
+            Switch.class,
             ComboBox.class,
             MultiSelectComboBox.class,
             CustomField.class,
@@ -383,6 +385,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.HasStyle
          */
         String[] styleProperties() default {};
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.checkbox.Checkbox#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -659,6 +669,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String[] styleProperties() default {};
 
         /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.checkbox.CheckboxGroup#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
          * Get the value desired for the {@code ariaLabel} property.
          *
          * @return desired {@code ariaLabel} property value
@@ -932,6 +950,280 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
     }
 
     /**
+     * Specifies how a Java bean property should be edited using a {@link com.vaadin.flow.component.checkbox.Switch}.
+     *
+     * @see FieldBuilder
+     * @see com.vaadin.flow.component.checkbox.Switch
+     */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.METHOD)
+    @Documented
+    public @interface Switch {
+
+        /**
+         * Get the sub-type of {@link com.vaadin.flow.component.checkbox.Switch} that will edit the property.
+         *
+         * <p>
+         * This property allows custom widget subclasses to be used.
+         *
+         * <p>
+         * The specified type must have a public constructor that takes either no arguments,
+         * or one {@code FieldBuilderContext}.
+         *
+         * @return field type
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends com.vaadin.flow.component.checkbox.Switch> implementation() default com.vaadin.flow.component.checkbox.Switch.class;
+
+        /**
+         * Specify CSS properties to be set via {@link com.vaadin.flow.dom.Style#set Style.set()}.
+         *
+         * <p>
+         * The array value consists of name, value pairs. If the array has odd length, the last element is ignored.
+         *
+         * @return zero or more style property name, value pairs
+         * @see com.vaadin.flow.dom.Style
+         * @see com.vaadin.flow.component.HasStyle
+         */
+        String[] styleProperties() default {};
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
+         * Get the value desired for the {@code ariaLabel} property.
+         *
+         * @return desired {@code ariaLabel} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setAriaLabel(String)
+         */
+        String ariaLabel() default "";
+
+        /**
+         * Get the value desired for the {@code ariaLabelledBy} property.
+         *
+         * @return desired {@code ariaLabelledBy} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setAriaLabelledBy(String)
+         */
+        String ariaLabelledBy() default "";
+
+        /**
+         * Get the value desired for the {@code autofocus} property.
+         *
+         * @return desired {@code autofocus} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setAutofocus(boolean)
+         */
+        boolean autofocus() default false;
+
+        /**
+         * Add the specified class names.
+         *
+         * @return zero or more class names to add
+         * @see com.vaadin.flow.component.HasStyle#addClassNames(String[])
+         */
+        String[] addClassNames() default {};
+
+        /**
+         * Get the value desired for the {@code enabled} property.
+         *
+         * @return desired {@code enabled} property value
+         * @see com.vaadin.flow.component.HasEnabled#setEnabled(boolean)
+         */
+        boolean enabled() default true;
+
+        /**
+         * Get the value desired for the {@code errorMessage} property.
+         *
+         * @return desired {@code errorMessage} property value
+         * @see com.vaadin.flow.component.shared.HasValidationProperties#setErrorMessage(String)
+         */
+        String errorMessage() default "";
+
+        /**
+         * Get the value desired for the {@code height} property.
+         *
+         * @return desired {@code height} property value
+         * @see com.vaadin.flow.component.HasSize#setHeight(String)
+         */
+        String height() default "";
+
+        /**
+         * Get the class to instantiate for the {@code helperComponent} property.
+         *
+         * @return desired {@code helperComponent} property value type
+         * @see com.vaadin.flow.component.HasHelper#setHelperComponent(com.vaadin.flow.component.Component)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends com.vaadin.flow.component.Component> helperComponent() default com.vaadin.flow.component.Component.class;
+
+        /**
+         * Get the value desired for the {@code helperText} property.
+         *
+         * @return desired {@code helperText} property value
+         * @see com.vaadin.flow.component.HasHelper#setHelperText(String)
+         */
+        String helperText() default "";
+
+        /**
+         * Get the class to instantiate for the {@code i18n} property.
+         *
+         * @return desired {@code i18n} property value type
+         * @see com.vaadin.flow.component.checkbox.Switch#setI18n(com.vaadin.flow.component.checkbox.Switch.SwitchI18n)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends com.vaadin.flow.component.checkbox.Switch.SwitchI18n> i18n() default com.vaadin.flow.component.checkbox.Switch.SwitchI18n.class;
+
+        /**
+         * Get the value desired for the {@code id} property.
+         *
+         * @return desired {@code id} property value
+         * @see com.vaadin.flow.component.Component#setId(String)
+         */
+        String id() default "";
+
+        /**
+         * Get the value desired for the {@code label} property.
+         *
+         * @return desired {@code label} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setLabel(String)
+         */
+        String label() default "";
+
+        /**
+         * Get the class to instantiate for the {@code labelComponent} property.
+         *
+         * @return desired {@code labelComponent} property value type
+         * @see com.vaadin.flow.component.checkbox.Switch#setLabelComponent(com.vaadin.flow.component.Component)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends com.vaadin.flow.component.Component> labelComponent() default com.vaadin.flow.component.Component.class;
+
+        /**
+         * Get the value desired for the {@code manualValidation} property.
+         *
+         * @return desired {@code manualValidation} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setManualValidation(boolean)
+         */
+        boolean manualValidation() default false;
+
+        /**
+         * Get the value desired for the {@code maxHeight} property.
+         *
+         * @return desired {@code maxHeight} property value
+         * @see com.vaadin.flow.component.HasSize#setMaxHeight(String)
+         */
+        String maxHeight() default "";
+
+        /**
+         * Get the value desired for the {@code maxWidth} property.
+         *
+         * @return desired {@code maxWidth} property value
+         * @see com.vaadin.flow.component.HasSize#setMaxWidth(String)
+         */
+        String maxWidth() default "";
+
+        /**
+         * Get the value desired for the {@code minHeight} property.
+         *
+         * @return desired {@code minHeight} property value
+         * @see com.vaadin.flow.component.HasSize#setMinHeight(String)
+         */
+        String minHeight() default "";
+
+        /**
+         * Get the value desired for the {@code minWidth} property.
+         *
+         * @return desired {@code minWidth} property value
+         * @see com.vaadin.flow.component.HasSize#setMinWidth(String)
+         */
+        String minWidth() default "";
+
+        /**
+         * Get the value desired for the {@code readOnly} property.
+         *
+         * @return desired {@code readOnly} property value
+         * @see com.vaadin.flow.component.HasValueAndElement#setReadOnly(boolean)
+         */
+        boolean readOnly() default false;
+
+        /**
+         * Get the value desired for the {@code requiredIndicatorVisible} property.
+         *
+         * @return desired {@code requiredIndicatorVisible} property value
+         * @see com.vaadin.flow.component.checkbox.Switch#setRequiredIndicatorVisible(boolean)
+         */
+        boolean requiredIndicatorVisible() default false;
+
+        /**
+         * Get the value desired for the {@code tabIndex} property.
+         *
+         * @return desired {@code tabIndex} property value
+         * @see com.vaadin.flow.component.Focusable#setTabIndex(int)
+         */
+        int tabIndex() default 0;
+
+        /**
+         * Get the value desired for the {@code testId} property.
+         *
+         * @return desired {@code testId} property value
+         * @see com.vaadin.flow.component.Component#setTestId(String)
+         */
+        String testId() default "";
+
+        /**
+         * Add the specified theme names.
+         *
+         * @return zero or more theme names to add
+         * @see com.vaadin.flow.component.HasTheme#addThemeNames(String[])
+         */
+        String[] addThemeNames() default {};
+
+        /**
+         * Add the specified theme variants.
+         *
+         * @return zero or more theme variants to add
+         * @see com.vaadin.flow.component.shared.HasThemeVariant#addThemeVariants(com.vaadin.flow.component.shared.ThemeVariant[])
+         */
+        com.vaadin.flow.component.checkbox.SwitchVariant[] addThemeVariants() default {};
+
+        /**
+         * Get the value desired for the {@code tooltipMarkdown} property.
+         *
+         * @return desired {@code tooltipMarkdown} property value
+         * @see com.vaadin.flow.component.shared.HasTooltip#setTooltipMarkdown(String)
+         */
+        String tooltipMarkdown() default "";
+
+        /**
+         * Get the value desired for the {@code tooltipText} property.
+         *
+         * @return desired {@code tooltipText} property value
+         * @see com.vaadin.flow.component.shared.HasTooltip#setTooltipText(String)
+         */
+        String tooltipText() default "";
+
+        /**
+         * Get the value desired for the {@code visible} property.
+         *
+         * @return desired {@code visible} property value
+         * @see com.vaadin.flow.component.Component#setVisible(boolean)
+         */
+        boolean visible() default true;
+
+        /**
+         * Get the value desired for the {@code width} property.
+         *
+         * @return desired {@code width} property value
+         * @see com.vaadin.flow.component.HasSize#setWidth(String)
+         */
+        String width() default "";
+    }
+
+    /**
      * Specifies how a Java bean property should be edited using a {@link com.vaadin.flow.component.combobox.ComboBox}.
      *
      * @see FieldBuilder
@@ -984,6 +1276,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.shared.HasAllowedCharPattern#setAllowedCharPattern(String)
          */
         String allowedCharPattern() default "";
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.combobox.ComboBoxBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -1216,6 +1516,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         int pageSize() default 50;
 
         /**
+         * Get the value desired for the {@code partialMatchMode} property.
+         *
+         * @return desired {@code partialMatchMode} property value
+         * @see com.vaadin.flow.component.combobox.ComboBoxBase#setPartialMatchMode(com.vaadin.flow.component.combobox.PartialMatchMode)
+         */
+        com.vaadin.flow.component.combobox.PartialMatchMode partialMatchMode() default com.vaadin.flow.component.combobox.PartialMatchMode.NONE;
+
+        /**
          * Get the value desired for the {@code pattern} property.
          *
          * @return desired {@code pattern} property value
@@ -1391,6 +1699,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.shared.HasAllowedCharPattern#setAllowedCharPattern(String)
          */
         String allowedCharPattern() default "";
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.combobox.ComboBoxBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -1639,6 +1955,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         int pageSize() default 50;
 
         /**
+         * Get the value desired for the {@code partialMatchMode} property.
+         *
+         * @return desired {@code partialMatchMode} property value
+         * @see com.vaadin.flow.component.combobox.ComboBoxBase#setPartialMatchMode(com.vaadin.flow.component.combobox.PartialMatchMode)
+         */
+        com.vaadin.flow.component.combobox.PartialMatchMode partialMatchMode() default com.vaadin.flow.component.combobox.PartialMatchMode.NONE;
+
+        /**
          * Get the value desired for the {@code placeholder} property.
          *
          * @return desired {@code placeholder} property value
@@ -1678,6 +2002,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.combobox.MultiSelectComboBox#setRequiredIndicatorVisible(boolean)
          */
         boolean requiredIndicatorVisible() default false;
+
+        /**
+         * Get the value desired for the {@code selectAllButtonVisible} property.
+         *
+         * @return desired {@code selectAllButtonVisible} property value
+         * @see com.vaadin.flow.component.combobox.MultiSelectComboBox#setSelectAllButtonVisible(boolean)
+         */
+        boolean selectAllButtonVisible() default false;
 
         /**
          * Get the value desired for the {@code selectedItemsOnTop} property.
@@ -2023,6 +2355,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String allowedCharPattern() default "";
 
         /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.datepicker.DatePicker#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
          * Get the value desired for the {@code ariaLabel} property.
          *
          * @return desired {@code ariaLabel} property value
@@ -2061,6 +2401,33 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.shared.HasClearButton#setClearButtonVisible(boolean)
          */
         boolean clearButtonVisible() default false;
+
+        /**
+         * Get the class to instantiate for the {@code dateMetadataProvider} property.
+         *
+         * @return desired {@code dateMetadataProvider} property value type
+         * @see com.vaadin.flow.component.datepicker.DatePicker#setDateMetadataProvider(com.vaadin.flow.component.datepicker.DateMetadataProvider)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends com.vaadin.flow.component.datepicker.DateMetadataProvider> dateMetadataProvider() default com.vaadin.flow.component.datepicker.DateMetadataProvider.class;
+
+        /**
+         * Get the class to instantiate for the {@code disabledDates} property.
+         *
+         * @return desired {@code disabledDates} property value type
+         * @see com.vaadin.flow.component.datepicker.DatePicker#setDisabledDates(java.util.Collection)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends java.util.Collection> disabledDates() default java.util.Collection.class;
+
+        /**
+         * Get the class to instantiate for the {@code disabledWeekdays} property.
+         *
+         * @return desired {@code disabledWeekdays} property value type
+         * @see com.vaadin.flow.component.datepicker.DatePicker#setDisabledWeekdays(java.util.Collection)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends java.util.Collection> disabledWeekdays() default java.util.Collection.class;
 
         /**
          * Get the value desired for the {@code enabled} property.
@@ -2414,6 +2781,15 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String dateAriaLabel() default "";
 
         /**
+         * Get the class to instantiate for the {@code dateMetadataProvider} property.
+         *
+         * @return desired {@code dateMetadataProvider} property value type
+         * @see com.vaadin.flow.component.datetimepicker.DateTimePicker#setDateMetadataProvider(com.vaadin.flow.component.datepicker.DateMetadataProvider)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends com.vaadin.flow.component.datepicker.DateMetadataProvider> dateMetadataProvider() default com.vaadin.flow.component.datepicker.DateMetadataProvider.class;
+
+        /**
          * Get the class to instantiate for the {@code datePickerI18n} property.
          *
          * @return desired {@code datePickerI18n} property value type
@@ -2429,6 +2805,33 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.datetimepicker.DateTimePicker#setDatePlaceholder(String)
          */
         String datePlaceholder() default "";
+
+        /**
+         * Get the class to instantiate for the {@code defaultTime} property.
+         *
+         * @return desired {@code defaultTime} property value type
+         * @see com.vaadin.flow.component.datetimepicker.DateTimePicker#setDefaultTime(java.time.LocalTime)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends java.time.LocalTime> defaultTime() default java.time.LocalTime.class;
+
+        /**
+         * Get the class to instantiate for the {@code disabledDates} property.
+         *
+         * @return desired {@code disabledDates} property value type
+         * @see com.vaadin.flow.component.datetimepicker.DateTimePicker#setDisabledDates(java.util.Collection)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends java.util.Collection> disabledDates() default java.util.Collection.class;
+
+        /**
+         * Get the class to instantiate for the {@code disabledWeekdays} property.
+         *
+         * @return desired {@code disabledWeekdays} property value type
+         * @see com.vaadin.flow.component.datetimepicker.DateTimePicker#setDisabledWeekdays(java.util.Collection)
+         */
+        @SuppressWarnings("rawtypes")
+        Class<? extends java.util.Collection> disabledWeekdays() default java.util.Collection.class;
 
         /**
          * Get the value desired for the {@code enabled} property.
@@ -2732,6 +3135,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String ariaLabelledBy() default "";
 
         /**
+         * Get the value desired for the {@code autocomplete} property.
+         *
+         * @return desired {@code autocomplete} property value
+         * @see com.vaadin.flow.component.html.Input#setAutocomplete(String)
+         */
+        String autocomplete() default "";
+
+        /**
          * Add the specified class names.
          *
          * @return zero or more class names to add
@@ -2764,6 +3175,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String id() default "";
 
         /**
+         * Get the value desired for the {@code inputMode} property.
+         *
+         * @return desired {@code inputMode} property value
+         * @see com.vaadin.flow.component.html.Input#setInputMode(com.vaadin.flow.component.InputMode)
+         */
+        com.vaadin.flow.component.InputMode inputMode() default com.vaadin.flow.component.InputMode.TEXT;
+
+        /**
          * Get the value desired for the {@code maxHeight} property.
          *
          * @return desired {@code maxHeight} property value
@@ -2794,6 +3213,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.HasSize#setMinWidth(String)
          */
         String minWidth() default "";
+
+        /**
+         * Get the value desired for the {@code name} property.
+         *
+         * @return desired {@code name} property value
+         * @see com.vaadin.flow.component.html.Input#setName(String)
+         */
+        String name() default "";
 
         /**
          * Get the value desired for the {@code placeholder} property.
@@ -3579,6 +4006,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String[] styleProperties() default {};
 
         /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.radiobutton.RadioButtonGroup#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
          * Get the value desired for the {@code ariaLabel} property.
          *
          * @return desired {@code ariaLabel} property value
@@ -3879,6 +4314,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.HasStyle
          */
         String[] styleProperties() default {};
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.select.Select#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -4378,6 +4821,22 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String testId() default "";
 
         /**
+         * Add the specified theme names.
+         *
+         * @return zero or more theme names to add
+         * @see com.vaadin.flow.component.HasTheme#addThemeNames(String[])
+         */
+        String[] addThemeNames() default {};
+
+        /**
+         * Add the specified theme variants.
+         *
+         * @return zero or more theme variants to add
+         * @see com.vaadin.flow.component.shared.HasThemeVariant#addThemeVariants(com.vaadin.flow.component.shared.ThemeVariant[])
+         */
+        com.vaadin.flow.component.slider.SliderVariant[] addThemeVariants() default {};
+
+        /**
          * Get the value desired for the {@code tooltipMarkdown} property.
          *
          * @return desired {@code tooltipMarkdown} property value
@@ -4584,6 +5043,22 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.Component#setTestId(String)
          */
         String testId() default "";
+
+        /**
+         * Add the specified theme names.
+         *
+         * @return zero or more theme names to add
+         * @see com.vaadin.flow.component.HasTheme#addThemeNames(String[])
+         */
+        String[] addThemeNames() default {};
+
+        /**
+         * Add the specified theme variants.
+         *
+         * @return zero or more theme variants to add
+         * @see com.vaadin.flow.component.shared.HasThemeVariant#addThemeVariants(com.vaadin.flow.component.shared.ThemeVariant[])
+         */
+        com.vaadin.flow.component.slider.SliderVariant[] addThemeVariants() default {};
 
         /**
          * Get the value desired for the {@code tooltipMarkdown} property.
@@ -4794,6 +5269,22 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String testId() default "";
 
         /**
+         * Add the specified theme names.
+         *
+         * @return zero or more theme names to add
+         * @see com.vaadin.flow.component.HasTheme#addThemeNames(String[])
+         */
+        String[] addThemeNames() default {};
+
+        /**
+         * Add the specified theme variants.
+         *
+         * @return zero or more theme variants to add
+         * @see com.vaadin.flow.component.shared.HasThemeVariant#addThemeVariants(com.vaadin.flow.component.shared.ThemeVariant[])
+         */
+        com.vaadin.flow.component.slider.SliderVariant[] addThemeVariants() default {};
+
+        /**
          * Get the value desired for the {@code tooltipMarkdown} property.
          *
          * @return desired {@code tooltipMarkdown} property value
@@ -5002,6 +5493,22 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String testId() default "";
 
         /**
+         * Add the specified theme names.
+         *
+         * @return zero or more theme names to add
+         * @see com.vaadin.flow.component.HasTheme#addThemeNames(String[])
+         */
+        String[] addThemeNames() default {};
+
+        /**
+         * Add the specified theme variants.
+         *
+         * @return zero or more theme variants to add
+         * @see com.vaadin.flow.component.shared.HasThemeVariant#addThemeVariants(com.vaadin.flow.component.shared.ThemeVariant[])
+         */
+        com.vaadin.flow.component.slider.SliderVariant[] addThemeVariants() default {};
+
+        /**
          * Get the value desired for the {@code tooltipMarkdown} property.
          *
          * @return desired {@code tooltipMarkdown} property value
@@ -5071,6 +5578,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.HasStyle
          */
         String[] styleProperties() default {};
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -5443,6 +5958,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.shared.HasAllowedCharPattern#setAllowedCharPattern(String)
          */
         String allowedCharPattern() default "";
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -5822,6 +6345,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.HasStyle
          */
         String[] styleProperties() default {};
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -6219,6 +6750,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String allowedCharPattern() default "";
 
         /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
          * Get the value desired for the {@code ariaLabel} property.
          *
          * @return desired {@code ariaLabel} property value
@@ -6614,6 +7153,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String allowedCharPattern() default "";
 
         /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
          * Get the value desired for the {@code ariaLabel} property.
          *
          * @return desired {@code ariaLabel} property value
@@ -7007,6 +7554,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.shared.HasAllowedCharPattern#setAllowedCharPattern(String)
          */
         String allowedCharPattern() default "";
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.
@@ -7413,6 +7968,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
         String allowedCharPattern() default "";
 
         /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.textfield.TextFieldBase#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
+
+        /**
          * Get the value desired for the {@code ariaLabel} property.
          *
          * @return desired {@code ariaLabel} property value
@@ -7541,6 +8104,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.Component#setId(String)
          */
         String id() default "";
+
+        /**
+         * Get the value desired for the {@code inputMode} property.
+         *
+         * @return desired {@code inputMode} property value
+         * @see com.vaadin.flow.component.textfield.TextField#setInputMode(com.vaadin.flow.component.InputMode)
+         */
+        com.vaadin.flow.component.InputMode inputMode() default com.vaadin.flow.component.InputMode.TEXT;
 
         /**
          * Get the value desired for the {@code label} property.
@@ -7798,6 +8369,14 @@ public class FieldBuilder<T> extends AbstractGridFieldBuilder<FieldBuilder<T>, T
          * @see com.vaadin.flow.component.shared.HasAllowedCharPattern#setAllowedCharPattern(String)
          */
         String allowedCharPattern() default "";
+
+        /**
+         * Get the value desired for the {@code ariaDescribedBy} property.
+         *
+         * @return desired {@code ariaDescribedBy} property value
+         * @see com.vaadin.flow.component.timepicker.TimePicker#setAriaDescribedBy(String)
+         */
+        String ariaDescribedBy() default "";
 
         /**
          * Get the value desired for the {@code ariaLabel} property.

@@ -1,6 +1,6 @@
 Version 3.2.2
 
-    - Update vaadin25 to release 25.2.13.
+    - Update vaadin25 to release 25.4.0
     - Update to dellroad-dependencies 4.1.2.1
 
 Version 3.2.1 Released June 24, 2026
