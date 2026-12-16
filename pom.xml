@@ -209,9 +209,9 @@
                     <links combine.children="append">
                         <link>https://docs.spring.io/spring/docs/${spring-framework.version}/javadoc-api/</link>
                         <link>https://guava.dev/releases/${guava.version}/api/docs/</link>
-                        <link>https://javadoc.io/doc/org.jibx/jibx-bind/latest/</link>
-                        <link>https://javadoc.io/doc/org.jibx/jibx-extras/latest/</link>
-                        <link>https://javadoc.io/doc/org.jibx/jibx-run/latest/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-bind/${jibx.version}/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-extras/${jibx.version}/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-run/${jibx.version}/</link>
                         <link>https://www.slf4j.org/apidocs/</link>
                         <link>https://maven.apache.org/ref/${maven-plugin-api.version}/apidocs/</link>
                     </links>
@@ -357,6 +357,7 @@
                     <source>${javadoc.target}</source>
                     <notimestamp>true</notimestamp>
                     <doclint>-html</doclint><!-- to allow <video> tags -->
+                    <doclint>-reference</doclint><!-- because of different vaadin versions -->
                     <additionalJOption>--allow-script-in-comments</additionalJOption>
                     <validateLinks>true</validateLinks>
                     <aggregate>true</aggregate>
@@ -364,9 +365,11 @@
                     <links>
                         <link>https://docs.spring.io/spring/docs/${spring-framework.version}/javadoc-api/</link>
                         <link>https://guava.dev/releases/${guava.version}/api/docs/</link>
-                        <link>https://jibx.sourceforge.io/api</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-bind/${jibx.version}/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-extras/${jibx.version}/</link>
+                        <link>https://javadoc.io/doc/org.jibx/jibx-run/${jibx.version}/</link>
                         <link>https://www.slf4j.org/apidocs/</link>
-                        <link>https://maven.apache.org/ref/${plugin-api.version}/apidocs/</link>
+                        <link>https://maven.apache.org/ref/${maven-plugin-api.version}/apidocs/</link>
                     </links>
                     <excludePackageNames>org.dellroad.stuff.vaadin7;org.dellroad.stuff.pobj.vaadin7</excludePackageNames>
                     <offlineLinks>
