@@ -1,3 +1,7 @@
+Version Next
+
+    - Update vaadin24 to release 24.9.28
+
 Version 3.2.2 Released December 16, 2026
 
     - Update vaadin25 to release 25.4.0

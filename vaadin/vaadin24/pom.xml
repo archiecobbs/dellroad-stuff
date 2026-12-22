@@ -23,7 +23,7 @@
 
     <properties>
         <auto.module.name>org.dellroad.stuff.vaadin24</auto.module.name>
-        <vaadin.version>24.9.27</vaadin.version><!-- keep synchronized with ../../pom.xml -->
+        <vaadin.version>24.9.28</vaadin.version><!-- keep synchronized with ../../pom.xml -->
     </properties>
 
     <!-- Import vaadin-bom, which defaults the versions of all Vaadin dependencies for Vaadin ${vaadin.version} -->
